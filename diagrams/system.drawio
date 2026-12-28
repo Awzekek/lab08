@@ -1,0 +1,129 @@
+<mxfile host="app.diagrams.net" modified="2026-12-29T10:00:00.000Z" agent="Lab08" version="24.0.0">
+  <diagram id="praktikum-arch" name="Практикум — схема и граница доверия">
+    <mxGraphModel dx="1320" dy="780" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="760" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Title -->
+        <mxCell id="title" value="Учебная система «Практикум»: компоненты, роли, потоки данных и граница доверия (E1–E5)" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=16;fontStyle=1;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="60" y="15" width="1080" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- Untrusted Zone Box -->
+        <mxCell id="zone_client" value="Недоверенная зона (клиент)" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=12;spacingTop=8;fillColor=#fff7ed;strokeColor=#f97316;strokeWidth=1.5;dashed=1;fontStyle=1;fontColor=#9a3412;" vertex="1" parent="1">
+          <mxGeometry x="30" y="65" width="380" height="620" as="geometry" />
+        </mxCell>
+
+        <!-- Server Zone Box -->
+        <mxCell id="zone_server" value="Серверная зона «Практикум» (учебная модель E1)" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=12;spacingTop=8;fillColor=#f0f9ff;strokeColor=#0284c7;strokeWidth=1.5;fontStyle=1;fontColor=#075985;" vertex="1" parent="1">
+          <mxGeometry x="460" y="65" width="710" height="620" as="geometry" />
+        </mxCell>
+
+        <!-- Trust Boundary Line -->
+        <mxCell id="trust_line" value="ГРАНИЦА ДОВЕРИЯ (Сеть: Браузер / API)" style="endArrow=none;dashed=1;html=1;strokeColor=#dc2626;strokeWidth=3;fontColor=#b91c1c;fontStyle=1;fontSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="435" y="65" as="sourcePoint" />
+            <mxPoint x="435" y="685" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Roles -->
+        <mxCell id="role_student" value="Студент&#xa;(101 / G1 → отчёт 501;&#xa;202 / G2 → отчёт 502)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#2563eb;fontSize=12;fontStyle=1;fontColor=#1e3a8a;" vertex="1" parent="1">
+          <mxGeometry x="55" y="130" width="160" height="75" as="geometry" />
+        </mxCell>
+
+        <mxCell id="role_teacher" value="Назначенный&#xa;преподаватель&#xa;(301 → только G1)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#16a34a;fontSize=12;fontStyle=1;fontColor=#166534;" vertex="1" parent="1">
+          <mxGeometry x="55" y="255" width="160" height="75" as="geometry" />
+        </mxCell>
+
+        <mxCell id="role_admin" value="Администратор&#xa;(назначает роли;&#xa;отчёты — отдельные права)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f3e8ff;strokeColor=#9333ea;fontSize=12;fontStyle=1;fontColor=#581c87;" vertex="1" parent="1">
+          <mxGeometry x="55" y="380" width="160" height="75" as="geometry" />
+        </mxCell>
+
+        <mxCell id="role_anon" value="Неаутентифицированный&#xa;пользователь&#xa;(нет доступа к отчётам)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f1f5f9;strokeColor=#64748b;fontSize=11;fontColor=#334155;" vertex="1" parent="1">
+          <mxGeometry x="55" y="505" width="160" height="65" as="geometry" />
+        </mxCell>
+
+        <!-- Browser -->
+        <mxCell id="browser" value="Браузер&#xa;• Формы (POST /profile/contact, E4.1)&#xa;• Карточка отчёта (innerHTML, E3.2)&#xa;• Cookie-сессия (SameSite не задан)&#xa;• Поля ввода и JSON от пользователя" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#ea580c;strokeWidth=2;fontSize=11;align=left;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="235" y="245" width="160" height="165" as="geometry" />
+        </mxCell>
+
+        <!-- API -->
+        <mxCell id="api" value="API / Шлюз&#xa;• HTTPS включён (E4.3)&#xa;• CORS ограничен origin UI&#xa;• Заявлен rate limit (E4.4,&#xa;  параметры не приложены)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0284c7;strokeWidth=2;fontSize=11;align=left;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="485" y="255" width="175" height="145" as="geometry" />
+        </mxCell>
+
+        <!-- App -->
+        <mxCell id="app" value="Приложение&#xa;• Middleware: проверяет session.user_id&#xa;  (E2.1), но НЕ объектные права (E1)&#xa;• Обработчики: E2.2, E2.3, E3.1,&#xa;  E3.3, E4.1, E4.2, E4.3&#xa;• Мониторинг 5xx (E5.2)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0284c7;strokeWidth=2;fontSize=11;align=left;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="705" y="235" width="215" height="185" as="geometry" />
+        </mxCell>
+
+        <!-- Database -->
+        <mxCell id="db" value="База отчётов (БД)&#xa;• Пользователи, роли, группы&#xa;• Отчёты, оценки, заметки&#xa;• Поиск title (E3.1 SQL)" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#e0f2fe;strokeColor=#0369a1;strokeWidth=1.8;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="965" y="105" width="180" height="115" as="geometry" />
+        </mxCell>
+
+        <!-- File Storage -->
+        <mxCell id="files" value="Файловое хранилище&#xa;• Лимит 5 MiB (E3.3)&#xa;• Новое внутреннее имя&#xa;• Выдача через обработчик" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e0f2fe;strokeColor=#0369a1;strokeWidth=1.8;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="965" y="275" width="180" height="100" as="geometry" />
+        </mxCell>
+
+        <!-- Logs -->
+        <mxCell id="logs" value="Журнал событий (Логи)&#xa;• Пишет user_id, action&#xa;• Пишет токен сессии и&#xa;  тело запроса (E5.1)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fef2f2;strokeColor=#dc2626;strokeWidth=1.8;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="965" y="435" width="180" height="100" as="geometry" />
+        </mxCell>
+
+        <!-- Backups -->
+        <mxCell id="backups" value="Резервные копии&#xa;• Раз в сутки (E5.2)&#xa;• Восстановление не подтверждено" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fefce8;strokeColor=#ca8a04;strokeWidth=1.5;dashed=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="965" y="575" width="180" height="75" as="geometry" />
+        </mxCell>
+
+        <!-- Edges: Roles -> Browser -->
+        <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#475569;" edge="1" parent="1" source="role_student" target="browser">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#475569;" edge="1" parent="1" source="role_teacher" target="browser">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#475569;" edge="1" parent="1" source="role_admin" target="browser">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#94a3b8;dashed=1;" edge="1" parent="1" source="role_anon" target="browser">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Browser <-> API -->
+        <mxCell id="e_b_api" value="HTTPS: запросы,&#xa;cookie, JSON / файлы&#xa;&lt;--&gt; HTML, JSON" style="edgeStyle=orthogonalEdgeStyle;html=1;startArrow=classic;endArrow=classic;strokeColor=#dc2626;strokeWidth=2;fontSize=10;fontColor=#7f1d1d;" edge="1" parent="1" source="browser" target="api">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- API <-> App -->
+        <mxCell id="e_api_app" value="Маршрутизация&#xa;запросов/ответов" style="edgeStyle=orthogonalEdgeStyle;html=1;startArrow=classic;endArrow=classic;strokeColor=#0284c7;strokeWidth=2;fontSize=10;" edge="1" parent="1" source="api" target="app">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- App <-> DB -->
+        <mxCell id="e_app_db" value="SQL-запросы&#xa;и записи" style="edgeStyle=orthogonalEdgeStyle;html=1;startArrow=classic;endArrow=classic;strokeColor=#0369a1;strokeWidth=1.8;fontSize=10;" edge="1" parent="1" source="app" target="db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- App <-> Files -->
+        <mxCell id="e_app_files" value="Загрузка / выдача" style="edgeStyle=orthogonalEdgeStyle;html=1;startArrow=classic;endArrow=classic;strokeColor=#0369a1;strokeWidth=1.8;fontSize=10;" edge="1" parent="1" source="app" target="files">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- App -> Logs -->
+        <mxCell id="e_app_logs" value="События (E5.1)" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=classic;strokeColor=#dc2626;strokeWidth=1.8;fontSize=10;fontColor=#991b1b;" edge="1" parent="1" source="app" target="logs">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- DB & Files -> Backups -->
+        <mxCell id="e_bk" value="1 раз/сут" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=classic;dashed=1;strokeColor=#ca8a04;strokeWidth=1.5;fontSize=10;" edge="1" parent="1" source="files" target="backups">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
